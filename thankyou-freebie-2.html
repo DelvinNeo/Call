@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide On Its Way — One More Thing</title>
+<meta name="description" content="Your Revenue Leak Detection Guide is on the way. But here's what it can't do for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest: #1B6B3A;
+    --forest-deep: #0F3D21;
+    --forest-mid: #2A8A4E;
+    --gold: #E8B84B;
+    --gold-light: #F5D078;
+    --cream: #FAF7F2;
+    --ink: #111A14;
+    --mist: #EEF3EC;
+    --ash: #6B7F70;
+    --border: rgba(27,107,58,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--forest-deep);
+    color: var(--gold);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 10;
+  }
+  .topbar span { color: rgba(255,255,255,0.65); font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--forest-deep);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: white;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--gold); }
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  .page-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── CONFIRMATION PILL ── */
+  .confirm-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 36px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards 0.1s;
+  }
+  .pill-check {
+    width: 28px; height: 28px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .pill-text {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+
+  /* ── HEADLINE BLOCK ── */
+  .headline-block {
+    text-align: center;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .headline-block h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  .headline-block h1 em {
+    font-style: italic;
+    color: var(--forest);
+  }
+  .headline-block .subhead {
+    font-size: 16px;
+    color: var(--ash);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .headline-block .subhead strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards 0.35s;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-divider span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ash);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ── CALL CARD ── */
+  .call-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(27,107,58,0.07);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards 0.4s;
+    margin-bottom: 20px;
+  }
+  .call-card-header {
+    background: var(--forest);
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .call-card-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .call-card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .call-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .call-duration-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse-dot 1.5s ease infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .call-card-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: white;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .call-card-header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    position: relative;
+    z-index: 1;
+  }
+
+  .call-card-body { padding: 28px 32px; }
+
+  /* What happens on the call */
+  .call-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .call-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--mist);
+    transition: transform 0.2s ease;
+  }
+  .call-point:hover { transform: translateX(4px); }
+  .call-point:last-child { border-bottom: none; padding-bottom: 0; }
+  .point-num {
+    width: 26px; height: 26px;
+    background: var(--mist);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s ease;
+  }
+  .call-point:hover .point-num {
+    background: var(--forest);
+    color: white;
+  }
+  .point-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .point-text span {
+    font-size: 12.5px;
+    color: var(--ash);
+    line-height: 1.5;
+  }
+
+  /* CTA Button */
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: var(--forest-deep);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 22px 24px;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.01em;
+    box-shadow: 0 0 0 4px rgba(232,184,75,0.12), 0 4px 20px rgba(15,61,33,0.25);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,184,75,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .btn-primary:hover {
+    background: var(--gold);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 4px rgba(232,184,75,0.2), 0 12px 36px rgba(232,184,75,0.35);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-arrow {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+  .btn-primary:hover .btn-arrow { transform: translateX(4px); }
+
+  .btn-sub {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--ash);
+  }
+  .btn-sub svg { vertical-align: middle; margin-right: 4px; color: var(--forest); }
+
+  /* ── SECONDARY CTA ── */
+  .secondary-cta {
+    margin-top: 20px;
+  }
+  .secondary-card {
+    background: var(--forest-deep);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 4px 24px rgba(232,184,75,0.15);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .secondary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(232,184,75,0.25);
+  }
+  .secondary-card-text p {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .secondary-card-text h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .secondary-card-text span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    display: block;
+    margin-top: 3px;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+    letter-spacing: -0.01em;
+  }
+  .btn-secondary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 520px) {
+    .secondary-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .btn-secondary { width: 100%; justify-content: center; }
+  }
+
+  /* ── PROOF STRIP ── */
+  .proof-strip {
+    margin-top: 56px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards 0.65s;
+  }
+  .proof-strip-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .email-testimonial {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 40px rgba(27,107,58,0.06);
+  }
+  .email-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--mist);
+  }
+  .email-avatar {
+    width: 42px; height: 42px;
+    background: var(--mist);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .email-meta h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .email-meta span {
+    font-size: 12px;
+    color: var(--ash);
+  }
+  .inbox-badge {
+    display: inline-block;
+    background: var(--mist);
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-left: 6px;
+  }
+  .email-subject {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .email-body p {
+    font-size: 13.5px;
+    color: var(--ash);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .email-body p:last-child { margin-bottom: 0; }
+  .testimonial-footer {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--mist);
+  }
+  .testimonial-footer p {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--forest);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--forest-deep);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+  footer a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  footer a:hover { color: var(--gold); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    header { padding: 16px 20px; }
+    .page-wrap { padding: 48px 16px 64px; }
+    .call-card-header { padding: 22px 22px; }
+    .call-card-body { padding: 22px 22px; }
+    .email-testimonial { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  ✓ Guide confirmed &nbsp;<span>— check your inbox in the next few minutes</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">NEO <span>B2B</span> Revenue Systems</div>
+  <div class="header-badge">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Confidential &amp; Secure
+  </div>
+</header>
+
+<main>
+  <div class="page-wrap">
+
+    <!-- CONFIRMATION PILL -->
+    <div class="confirm-pill">
+      <div class="pill-check">✓</div>
+      <div class="pill-text">Your guide is on its way</div>
+    </div>
+
+    <!-- HEADLINE -->
+    <div class="headline-block">
+      <h1>But the guide can only show you<br><em>what to look for.</em></h1>
+      <p class="subhead">
+        It can't tell you <strong>exactly where your funnel is bleeding right now</strong> — or what to fix first to recover the most revenue, fastest.
+        That's what the call is for.
+      </p>
+    </div>
+
+    <div class="section-divider">
+      <span>Book your free 15-minute call</span>
+    </div>
+
+    <!-- CALL CARD -->
+    <div class="call-card">
+      <div class="call-card-header">
+        <div class="call-duration">
+          <div class="call-duration-dot"></div>
+          15 Minutes · Free · No pitch
+        </div>
+        <h2>Revenue Leak Walkthrough Call</h2>
+        <p>I look at your funnel live and tell you exactly where it's breaking.</p>
+      </div>
+
+      <div class="call-card-body">
+        <ul class="call-points">
+          <li class="call-point">
+            <div class="point-num">1</div>
+            <div class="point-text">
+              <strong>We diagnose your biggest leak</strong>
+              <span>I'll identify the single highest-leverage conversion gap in your current funnel — in real time, not a generic audit.</span>
+            </div>
+          </li>
+          <li class="call-point">
+            <div class="point-num">2</div>
+            <div class="point-text">
+              <strong>You leave with a clear answer</strong>
+              <span>No vague advice. You'll know the specific fix that would recover the most revenue from traffic you're already getting.</span>
+            </div>
+          </li>
+          <li class="call-point">
+            <div class="point-num">3</div>
+            <div class="point-text">
+              <strong>Zero pressure on next steps</strong>
+              <span>If a full audit makes sense, I'll tell you. If it doesn't, I'll say that too. This call is the diagnosis, not a sales pitch.</span>
+            </div>
+          </li>
+        </ul>
+
+        <a href="https://calendly.com/neo-b2b-revenuesystems/15min" target="_blank" class="btn-primary">
+          Book My Free Walkthrough Call
+          <span class="btn-arrow">→</span>
+        </a>
+
+        <div class="btn-sub">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Takes 30 seconds to book · Zoom or phone
+        </div>
+      </div>
+    </div>
+
+    <!-- SECONDARY CTA -->
+    <div class="secondary-cta">
+      <div class="secondary-card">
+        <div class="secondary-card-text">
+          <p>Skip the call</p>
+          <h3>Go straight to the $497 Audit</h3>
+          <span>Already know you need it? Secure your spot now.</span>
+        </div>
+        <a href="https://delvinneo.github.io/Checkout-Page/" target="_blank" class="btn-secondary">
+          Get the Audit →
+        </a>
+      </div>
+    </div>
+
+    <!-- PROOF -->
+    <div class="proof-strip">
+      <div class="proof-strip-label">From a recent client</div>
+      <div class="email-testimonial">
+        <div class="email-header">
+          <div class="email-avatar">👤</div>
+          <div class="email-meta">
+            <h4>Alex</h4>
+            <span>to Delvin · 17:17</span>
+          </div>
+        </div>
+        <div class="email-subject">
+          Audit Hit different <span class="inbox-badge">Inbox</span>
+        </div>
+        <div class="email-body">
+          <p>Hi Delvin,</p>
+          <p>Okay so your audit was actually useful, rare for these things. I knew my funnel was bleeding somewhere but couldn't spot it. You nailed it: zero ROI tracking and my qualification system is basically nonexistent. Been burning cash on traffic with no clue what a lead actually costs me. And yeah, way too many calls with people who were never gonna buy. Exhausting.</p>
+          <p>The roadmap helps. Finally know what to tackle first instead of just guessing.</p>
+          <p>Good shit. Thanks.</p>
+        </div>
+        <div class="testimonial-footer">
+          <p>"Finally know what to tackle first instead of just guessing."</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    &copy; 2025 NEO B2B Revenue Systems · All rights reserved<br>
+    <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Contact</a>
+  </p>
+</footer>
+
+</body>
+</html>
